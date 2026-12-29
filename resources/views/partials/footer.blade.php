@@ -7,13 +7,13 @@
         </div>
         <div>
             <h5>Categories</h5>
-            @foreach ($footerCategories as $category)
-                <a href="{{ $category->url() }}">{{ $category->name }}</a>
+            @foreach (collect($footerCategories)->filter(fn ($c) => in_array($c->slug, ['home-decor','beauty-style','online-make-money','travel','jobs']))->sortBy(fn ($c) => array_search($c->slug, ['home-decor','beauty-style','online-make-money','travel','jobs'])) as $category)
+                <a href="{{ $category->url() }}">{{ ['online-make-money' => 'Make Money', 'home-decor' => 'Home Decor'][$category->slug] ?? $category->name }}</a>
             @endforeach
             <a href="{{ route('blog.index') }}">Blogs</a>
         </div>
         <div>
-            <h5>Popular Jobs</h5>
+            <h5>Explore</h5>
             @foreach ($footerJobCategories as $category)
                 <a href="{{ $category->url() }}">{{ $category->name }}</a>
             @endforeach

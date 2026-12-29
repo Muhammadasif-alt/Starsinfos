@@ -15,27 +15,33 @@
         ->unique(fn ($post) => $post->url())
         ->values();
     $catOrder = ['home-decor' => 0, 'beauty-style' => 1, 'online-make-money' => 2, 'make-money' => 2, 'gardening' => 3, 'travel' => 4, 'jobs' => 5];
+    // LayoutComposer data is not available inside this view, so fall back to the
+    // approved preview topics (real category URLs) when it is absent.
     $topics = collect($footerCategories ?? [])
-        ->sortBy(fn ($category) => $catOrder[$category->slug] ?? 50)
+        ->filter(fn ($category) => isset($catOrder[$category->slug]))
+        ->sortBy(fn ($category) => $catOrder[$category->slug])
+        ->map(fn ($category) => (object) ['name' => ['online-make-money' => 'Make Money', 'home-decor' => 'Home Decor'][$category->slug] ?? $category->name, 'slug' => $category->slug, 'url' => $category->url])
         ->values();
+    if ($topics->isEmpty()) {
+        $topics = collect([
+            ['name' => 'Home Decor', 'slug' => 'home-decor'],
+            ['name' => 'Beauty & Style', 'slug' => 'beauty-style'],
+            ['name' => 'Make Money', 'slug' => 'online-make-money'],
+            ['name' => 'Travel', 'slug' => 'travel'],
+            ['name' => 'Jobs', 'slug' => 'jobs'],
+        ])->map(fn ($t) => (object) ($t + ['url' => url($t['slug'])]));
+    }
     $heroPost = $pool->first();
 @endphp
 
 @section('hero')
     <section class="hero hero--circle"><div class="wrap hero__inner">
         <div>
-            @php($highlight = e($settings['hero_highlight'] ?? ''))
-            <h1>{!! $highlight !== '' ? str_replace($highlight, '<mark>'.$highlight.'</mark>', e($settings['hero_title'] ?? config('app.name'))) : e($settings['hero_title'] ?? config('app.name')) !!}</h1>
-            <p>{{ $settings['hero_text'] ?? '' }}</p>
-            <form class="search" action="{{ route('search') }}" role="search">
-                <input type="search" name="q" placeholder="Search guides, jobs, ideas…" aria-label="Search">
-                <button type="submit">Search</button>
-            </form>
-            <div class="chips">
-                @foreach ($topics->take(6) as $category)
-                    <a href="{{ $category->url() }}">{{ $category->name }}</a>
-                @endforeach
-            </div>
+            <span class="hero__eyebrow">★ 248+ PRACTICAL GUIDES</span>
+            <h1>Ideas that make your <mark>home, style</mark> &amp; income better</h1>
+            <p>Home decor, beauty, gardening, money, travel and jobs — simple guides with real examples, checked sources and plain language.</p>
+            <p class="hero__actions"><a class="btn" href="{{ route('blog.index') }}">Explore Home Decor <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="{{ route('blog.index') }}">Read today's guide</a></p>
+            <div class="hero__stats"><span><b data-count="248">248+</b><small>Guides published</small></span><span><b data-count="6">6</b><small>Topics covered</small></span><span><b>Weekly</b><small>Fresh new articles</small></span></div>
         </div>
 
         <div class="orbit" data-orbit aria-hidden="true">
@@ -47,42 +53,33 @@
                 @endif
             </span>
             @foreach ($topics->take(4) as $category)
-                <span class="orbit__bubble orbit__bubble--{{ $loop->iteration }}">{{ $category->name }}</span>
+                @php($bubblePost = $pool->get($loop->index % max(1,$pool->count())))
+                <span class="orbit__bubble orbit__bubble--{{ $loop->iteration }}">@if($bubblePost)<img src="{{ $bubblePost->image_url }}" alt="">@endif<em>{{ $category->name }}</em></span>
             @endforeach
-            <span class="orbit__badge orbit__badge--top">New this week</span>
-            <span class="orbit__badge orbit__badge--bottom">Reader favourite</span>
+            <span class="orbit__badge orbit__badge--top">🌱 New this week</span>
+            <span class="orbit__badge orbit__badge--bottom">⭐ Reader favourite</span>
         </div>
     </div></section>
 
     @if (($trending ?? collect())->isNotEmpty())
         <div class="trending-bar"><div class="wrap trending-bar__inner">
-            <b>Trending</b>
+            <h2>🔥 Trending this week</h2>
             @foreach ($trending->take(4) as $post)
                 <a href="{{ $post->url() }}"><span>{{ $loop->iteration }}</span>{{ $post->title }}</a>
             @endforeach
         </div></div>
     @endif
 
-    @if (! empty($settings['stats']))
-    <div class="stats"><div class="wrap"><div class="stats__bar">
-        @foreach ($settings['stats'] as $stat)
-            <div class="stat">
-                <span class="stat__icon"><x-site-icon :name="['briefcase', 'book', 'bell', 'check'][$loop->index] ?? 'check'" :size="30" /></span>
-                <span><b data-count="{{ preg_replace('/[^0-9.]/', '', $stat['value']) }}">{{ $stat['value'] }}</b><span>{{ $stat['label'] }}</span></span>
-            </div>
-        @endforeach
-    </div></div></div>
-    @endif
 @endsection
 
 @section('content')
     @if ($topics->isNotEmpty())
-        <section class="reveal">
-            <div class="sh"><h2>Browse by Topic</h2></div>
+        <section class="reveal" id="browse-topics">
+            <div class="sh"><h2>Browse by Topic</h2><a href="{{ route('blog.index') }}">All blogs →</a></div>
             <div class="topic-grid">
                 @foreach ($topics as $category)
                     @php($topicPost = $pool->first(fn ($post) => ($post->category?->root()?->slug ?? null) === $category->slug))
-                    <a class="topic-tile" href="{{ $category->url() }}">
+                    <a class="topic-tile" href="{{ $category->url }}">
                         @if ($topicPost)
                             <img src="{{ $topicPost->image_url }}" alt="" loading="lazy">
                         @endif
@@ -95,7 +92,7 @@
 
     @if ($pool->isNotEmpty())
         <section class="reveal motion" data-motion>
-            <div class="sh"><h2>Stars Infos, in motion</h2>
+            <div class="sh"><div><h2>Stars Infos, in motion</h2><p class="sh__sub">Har category ke article ki featured image — slides tez badalti hain.</p></div>
                 <span class="motion__controls">
                     <button type="button" data-motion-prev aria-label="Previous">‹</button>
                     <button type="button" data-motion-toggle aria-label="Pause">❚❚</button>
@@ -117,7 +114,7 @@
         </section>
 
         <section class="reveal">
-            <div class="sh"><h2>60-second ideas</h2><a href="{{ route('blog.index') }}">All blogs →</a></div>
+            <div class="sh"><div><h2>60-second ideas 🎬</h2><p class="sh__sub">Choti si jhalak, bara faida — har idea ek minute mein.</p></div><a href="{{ route('blog.index') }}">All blogs →</a></div>
             <div class="reel-grid">
                 @foreach ($pool->take(4) as $post)
                     <a class="reel-card" href="{{ $post->url() }}">
@@ -133,12 +130,12 @@
 
     @if ($topics->isNotEmpty() && $pool->isNotEmpty())
         <section class="reveal goal" data-goal>
-            <div class="sh"><h2>Aaj kya seekhna hai?</h2></div>
+            <div class="sh"><div><h2>Aaj kya seekhna hai?</h2><p class="sh__sub">Cursor kisi bhi goal par lao — image foran badal jayegi, click ki zaroorat nahi.</p></div></div>
             <div class="goal__grid">
                 <div class="goal__list">
                     @foreach ($topics->take(6) as $category)
                         @php($goalPost = $pool->first(fn ($post) => ($post->category?->root()?->slug ?? null) === $category->slug) ?? $pool->get($loop->index % $pool->count()))
-                        <a @class(['goal__item', 'is-active' => $loop->first]) href="{{ $category->url() }}"
+                        <a @class(['goal__item', 'is-active' => $loop->first]) href="{{ $category->url }}"
                            data-goal-item data-img="{{ $goalPost->image_url }}" data-title="{{ $goalPost->title }}" data-cat="{{ $category->name }}">
                             {{ $category->name }} <span aria-hidden="true">→</span>
                         </a>
@@ -154,7 +151,7 @@
 
     @if (($latestArticles ?? collect())->isNotEmpty())
         <section class="reveal">
-            <div class="sh"><h2>Latest Articles</h2><a href="{{ route('blog.index') }}">View all →</a></div>
+            <div class="sh"><div><h2>Latest Articles</h2><p class="sh__sub">Fresh guides from every topic — newest first.</p></div><a href="{{ route('blog.index') }}">View all →</a></div>
             <div class="beauty-cards">
                 @foreach ($latestArticles as $post)
                     @include('partials.article-card')
@@ -163,25 +160,20 @@
         </section>
     @endif
 
-    @if (($jobs ?? collect())->isNotEmpty())
-        <section class="reveal">
-            <div class="sh"><h2>Latest Jobs</h2>@if ($jobsCategory ?? null)<a href="{{ $jobsCategory->url() }}">View all →</a>@endif</div>
-            <div class="job-grid">
-                @foreach ($jobs as $job)
-                    <a class="job-card" href="{{ $job->url() }}">
-                        <div class="job-card__top">
-                            <span class="job-card__icon"><x-site-icon :name="$job->category->icon" /></span>
-                            <em @class(['job-card__badge', 'is-open' => ! $job->closing_date])>{{ $job->closing_label }}</em>
-                        </div>
-                        <h3>{{ $job->title }}</h3>
-                        <small>{{ $job->category->name }}</small>
-                        <span class="job-card__cta">View details →</span>
-                    </a>
-                @endforeach
-            </div>
-            @include('partials.disclaimer')
-        </section>
-    @endif
+
+    <section class="reveal newsletter">
+        <h2>One useful email, every Sunday</h2>
+        <p>New guides, money ideas and job updates — seedha aapke inbox mein. No spam.</p>
+        <form action="{{ route('subscribe') }}" method="post">
+            @csrf
+            <label class="sr-only" for="newsletter-email">Email address</label>
+            <input id="newsletter-email" type="email" name="email" required placeholder="Your email address">
+            <button type="submit" class="btn">Join free <span aria-hidden="true">→</span></button>
+        </form>
+        @if (session('subscribed') || session('success'))
+            <p class="ok">{{ session('subscribed') ?? session('success') }}</p>
+        @endif
+    </section>
 
     <section class="reveal bio-card">
         <img src="{{ asset('images/ali-akbar.jpg') }}" alt="Ali Akbar" loading="lazy">
@@ -205,17 +197,4 @@
         </section>
     @endif
 
-    <section class="reveal newsletter">
-        <h2>{{ $settings['newsletter_title'] ?? 'Get the Latest Updates Every Day' }}</h2>
-        <p>{{ $settings['newsletter_text'] ?? 'New guides delivered to your inbox.' }}</p>
-        <form action="{{ route('subscribe') }}" method="post">
-            @csrf
-            <label class="sr-only" for="newsletter-email">Email address</label>
-            <input id="newsletter-email" type="email" name="email" required placeholder="Your email address">
-            <button type="submit" class="btn">Subscribe <span aria-hidden="true">→</span></button>
-        </form>
-        @if (session('subscribed') || session('success'))
-            <p class="ok">{{ session('subscribed') ?? session('success') }}</p>
-        @endif
-    </section>
 @endsection
