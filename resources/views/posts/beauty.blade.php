@@ -134,7 +134,7 @@
                     <p>We are preparing simple, practical tips. Meanwhile, explore our other sections.</p>
                     <div class="cta-band__actions">
                         <a class="button" href="{{ url('jobs') }}">Browse Jobs</a>
-                        <a class="button button--ghost" href="{{ route('blog.index') }}">Career Advice</a>
+                        <a class="button button--ghost" href="{{ route('blog.index') }}">Blogs</a>
                     </div>
                 </div>
             @else

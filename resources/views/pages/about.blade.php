@@ -66,7 +66,7 @@
         @endforeach
         <a class="cat" href="{{ route('blog.index') }}">
             <div class="ic"><x-site-icon name="users" :size="26" /></div>
-            <h3>Career Advice</h3>
+            <h3>Blogs</h3>
             <p>CVs, interviews, entry tests and working abroad</p>
         </a>
     </div>

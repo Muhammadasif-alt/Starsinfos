@@ -19,5 +19,10 @@
     </main>
 
     @include('partials.footer')
+
+    <div class="cookie-bar" data-cookie-bar hidden>
+        <p>We use cookies to improve your experience and for advertising. See our privacy policy in the footer.</p>
+        <button type="button" class="btn" data-cookie-accept>Accept</button>
+    </div>
 </body>
 </html>

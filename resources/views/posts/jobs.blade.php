@@ -16,7 +16,7 @@
             : ['Home' => route('home'), $category->name => null]"
     >
         <p>Explore the latest government jobs with last dates and official sources, and take the next step in your career.</p>
-        <a class="button" href="{{ route('blog.index') }}">Career Advice →</a>
+        <a class="button" href="{{ route('blog.index') }}">Blogs →</a>
     </x-listing-hero>
 
     <div class="wrap">
@@ -134,6 +134,6 @@
             <h2>Build Your Career</h2>
             <p>Read practical tips on CVs, applications and interviews.</p>
         </div>
-        <a class="button button--ghost" href="{{ route('blog.index') }}">Career Advice →</a>
+        <a class="button button--ghost" href="{{ route('blog.index') }}">Blogs →</a>
     </div>
 @endsection

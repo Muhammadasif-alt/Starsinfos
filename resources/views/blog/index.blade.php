@@ -1,5 +1,5 @@
 @extends('layouts.app', ['seo' => [
-    'title' => $activeTopic ? $topics[$activeTopic]['label'].' Tips' : 'Career Advice & Guidance',
+    'title' => $activeTopic ? $topics[$activeTopic]['label'].' Tips' : 'Blogs',
     'description' => 'Expert tips on CV writing, job applications, interviews, career development and professional growth for job seekers in Pakistan.',
     'canonical' => $activeTopic ? route('blog.index', ['topic' => $activeTopic]) : route('blog.index'),
 ]])
@@ -7,14 +7,14 @@
 @section('hero')
     <x-listing-hero
         icon="briefcase"
-        eyebrow="Career Advice"
-        title="Career Advice & Guidance"
+        eyebrow="Blogs"
+        title="Blogs"
         lead="Expert tips on CV writing, job applications, interviews, career development and professional growth."
         image="career-hero.jpg"
-        :crumbs="['Home' => route('home'), 'Career Advice' => null]"
+        :crumbs="['Home' => route('home'), 'Blogs' => null]"
     >
         <form class="search" action="{{ route('blog.index') }}" role="search">
-            <input type="search" name="q" value="{{ $term }}" placeholder="Search career guides, interview tips, CV writing…" aria-label="Search career advice">
+            <input type="search" name="q" value="{{ $term }}" placeholder="Search blogs…" aria-label="Search blogs">
             <button type="submit">Search</button>
         </form>
     </x-listing-hero>
@@ -33,7 +33,7 @@
 @section('content')
     @if ($featured->isNotEmpty())
         <section class="career-featured-wrap" aria-labelledby="featured-guides">
-            <div class="sh jobs-layout__head"><h2 id="featured-guides">Featured Career Guides</h2></div>
+            <div class="sh jobs-layout__head"><h2 id="featured-guides">Featured Blogs</h2></div>
             <div class="career-featured">
                 @foreach ($featured as $post)
                     <a @class(['career-featured__item', 'is-lead' => $loop->first]) href="{{ $post->url() }}">
@@ -72,7 +72,7 @@
             @endif
 
             <a href="{{ route('blog.index', array_filter(['q' => $term])) }}" @class(['active' => ! $activeTopic])>
-                <span>All Career Advice</span><em>{{ $topicCounts->sum() }}</em>
+                <span>All Blogs</span><em>{{ $topicCounts->sum() }}</em>
             </a>
             @foreach ($topics as $slug => $topic)
                 @if ($topicCounts->get($slug))
@@ -88,7 +88,7 @@
 
         <section>
             <div class="sh jobs-layout__head">
-                <h2>{{ $activeTopic ? $topics[$activeTopic]['label'] : 'Latest Career Advice' }}</h2>
+                <h2>{{ $activeTopic ? $topics[$activeTopic]['label'] : 'Latest Blogs' }}</h2>
                 <span class="listing-count">{{ $posts->total() }} {{ Str::plural('article', $posts->total()) }}</span>
             </div>
 

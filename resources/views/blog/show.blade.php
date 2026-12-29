@@ -15,7 +15,7 @@
         :title="$post->title"
         :lead="$post->excerpt"
         variant="dark"
-        :crumbs="['Home' => route('home'), 'Career Advice' => route('blog.index'), $post->title => null]"
+        :crumbs="['Home' => route('home'), 'Blogs' => route('blog.index'), $post->title => null]"
     >
         <div class="meta">
             @include('partials.avatar', ['user' => $post->author])
@@ -49,7 +49,7 @@
 
             @if ($related->isNotEmpty())
                 <div class="side-list">
-                    <h2>More Career Advice</h2>
+                    <h2>More Blogs</h2>
                     @foreach ($related as $relatedPost)
                         <a href="{{ $relatedPost->url() }}">
                             <span class="side-list__thumb" style="--c:{{ $relatedPost->category?->color ?? '#0B6B4F' }}">

@@ -1,6 +1,6 @@
 @props(['title', 'lead' => null, 'crumbs' => [], 'variant' => 'light', 'image' => null, 'color' => null])
 
-<section @class(['page-hero', "page-hero--{$variant}", 'page-hero--split' => $image]) @if ($color) style="--c:{{ $color }}" @endif>
+<section @class(['page-hero', "page-hero--{$variant}", 'page-hero--image' => $image]) @if ($image) style="--hero-img:url('{{ $image }}')" @endif>
     <div class="wrap page-hero__inner">
         <div class="page-hero__copy">
             @if ($crumbs)
@@ -12,8 +12,5 @@
             @endif
             {{ $slot }}
         </div>
-        @if ($image)
-            <img class="page-hero__image" src="{{ $image }}" alt="{{ $title }}">
-        @endif
     </div>
 </section>

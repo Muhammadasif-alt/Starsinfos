@@ -10,7 +10,7 @@
             @foreach ($footerCategories as $category)
                 <a href="{{ $category->url() }}">{{ $category->name }}</a>
             @endforeach
-            <a href="{{ route('blog.index') }}">Career Advice</a>
+            <a href="{{ route('blog.index') }}">Blogs</a>
         </div>
         <div>
             <h5>Popular Jobs</h5>
