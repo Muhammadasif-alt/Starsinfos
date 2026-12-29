@@ -7,12 +7,13 @@
 @endpush
 
 @php
+    $postUrl = fn ($post) => method_exists($post, 'url') ? $post->url() : ($post->url ?? url($post->slug ?? 'blog'));
     $pool = collect([$featured ?? null])
         ->merge($trending ?? collect())
         ->merge($latestArticles ?? collect())
         ->merge($careerPosts ?? collect())
         ->filter(fn ($post) => $post && ($post->image_url ?? null))
-        ->unique(fn ($post) => $post->url())
+        ->unique(fn ($post) => $postUrl($post))
         ->values();
     $catOrder = ['home-decor' => 0, 'beauty-style' => 1, 'online-make-money' => 2, 'make-money' => 2, 'gardening' => 3, 'travel' => 4, 'jobs' => 5];
     // LayoutComposer data is not available inside this view, so fall back to the
@@ -65,7 +66,7 @@
         <div class="trending-bar"><div class="wrap trending-bar__inner">
             <h2>🔥 Trending this week</h2>
             @foreach ($trending->take(4) as $post)
-                <a href="{{ $post->url() }}"><span>{{ $loop->iteration }}</span>{{ $post->title }}</a>
+                <a href="{{ $postUrl($post) }}"><span>{{ $loop->iteration }}</span>{{ $post->title }}</a>
             @endforeach
         </div></div>
     @endif
@@ -101,7 +102,7 @@
             </div>
             <div class="motion__stage">
                 @foreach ($pool->take(6) as $post)
-                    <a @class(['motion__slide', 'is-active' => $loop->first]) href="{{ $post->url() }}">
+                    <a @class(['motion__slide', 'is-active' => $loop->first]) href="{{ $postUrl($post) }}">
                         <img src="{{ $post->image_url }}" alt="{{ $post->title }}" @unless($loop->first) loading="lazy" @endunless>
                         <span class="motion__caption">
                             <em>{{ $post->category?->root()?->name ?? $post->topic_label ?? 'Stars Infos' }}</em>
@@ -117,7 +118,7 @@
             <div class="sh"><div><h2>60-second ideas 🎬</h2><p class="sh__sub">Choti si jhalak, bara faida — har idea ek minute mein.</p></div><a href="{{ route('blog.index') }}">All blogs →</a></div>
             <div class="reel-grid">
                 @foreach ($pool->take(4) as $post)
-                    <a class="reel-card" href="{{ $post->url() }}">
+                    <a class="reel-card" href="{{ $postUrl($post) }}">
                         <img src="{{ $post->image_url }}" alt="" loading="lazy">
                         <span class="reel-card__play" aria-hidden="true">▶</span>
                         <span class="reel-card__body"><b>{{ $post->title }}</b><small>{{ $post->read_time ?? 1 }} min read</small></span>
@@ -141,7 +142,7 @@
                         </a>
                     @endforeach
                 </div>
-                <a class="goal__panel" href="{{ $topics->first()->url() }}" data-goal-panel>
+                <a class="goal__panel" href="{{ $topics->first()->url }}" data-goal-panel>
                     <img src="{{ $pool->first()->image_url }}" alt="" data-goal-img>
                     <span><em data-goal-cat>{{ $topics->first()->name }}</em><b data-goal-title>{{ $pool->first()->title }}</b></span>
                 </a>
