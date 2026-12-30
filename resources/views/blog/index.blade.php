@@ -23,7 +23,7 @@
 @endphp
 
 @section('hero')
-    <section class="page-hero page-hero--image" style="--hero-img:url('{{ asset('images/home-hero.jpg') }}')"><div class="wrap page-hero__inner">
+    <section class="page-hero page-hero--image" style="--hero-img:url('{{ asset('images/blogs-hero.jpg') }}')"><div class="wrap page-hero__inner">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a> <span aria-hidden="true">›</span> <span>Blogs</span></nav>
         <h1>Blogs</h1>
         <p class="page-hero__lead">Every guide from every category — home decor, beauty, money, travel and jobs.</p>
