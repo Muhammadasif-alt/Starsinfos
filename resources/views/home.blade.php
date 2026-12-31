@@ -49,13 +49,11 @@
             <span class="orbit__ring orbit__ring--1"></span>
             <span class="orbit__ring orbit__ring--2"></span>
             <span class="orbit__core">
-                @if ($heroPost)
-                    <img src="{{ $heroPost->image_url }}" alt="">
-                @endif
+                <img src="{{ asset('images/hero-centre.jpg') }}" alt="" style="object-fit:cover;object-position:center">
             </span>
+            @php($heroImages = ['home-decor' => 'images/hero-home.jpg', 'beauty-style' => 'images/hero-beauty.jpg', 'online-make-money' => 'images/hero-money.jpg', 'make-money' => 'images/hero-money.jpg', 'travel' => 'images/hero-travel.jpg', 'gardening' => 'images/hero-centre.jpg', 'jobs' => 'images/hero-money.jpg'])
             @foreach ($topics->take(4) as $category)
-                @php($bubblePost = $pool->get($loop->index % max(1,$pool->count())))
-                <span class="orbit__bubble orbit__bubble--{{ $loop->iteration }}">@if($bubblePost)<img src="{{ $bubblePost->image_url }}" alt="">@endif<em>{{ $category->name }}</em></span>
+                <span class="orbit__bubble orbit__bubble--{{ $loop->iteration }}"><img src="{{ asset($heroImages[$category->slug] ?? 'images/hero-centre.jpg') }}" alt="" style="object-fit:cover;object-position:center"><em>{{ $category->name }}</em></span>
             @endforeach
             <span class="orbit__badge orbit__badge--top">🌱 New this week</span>
             <span class="orbit__badge orbit__badge--bottom">⭐ Reader favourite</span>
