@@ -1,4 +1,4 @@
-@php($stats = \App\Models\Setting::get('stats', []))
+@php($stats = [['value'=>'5','label'=>'Main Sections'],['value'=>'240+','label'=>'Guides'],['value'=>'Free','label'=>'to Read'],['value'=>'Corrections','label'=>'Welcome']])
 
 @if ($stats)
     <div class="stats about-stats-bar"><div class="stats__bar">
@@ -14,7 +14,7 @@
 <section class="about-intro" aria-labelledby="who-we-are">
     <div>
         <span class="about-kicker">Who We Are</span>
-        <h2 id="who-we-are">Helping Pakistan Find the Right Information, Faster</h2>
+        <h2 id="who-we-are">Practical Answers in Plain English</h2>
         <div class="prose">{!! $page->safe_body !!}</div>
         <div class="about-intro__actions">
             <a class="button" href="{{ url('jobs') }}">Browse Latest Jobs →</a>
@@ -23,7 +23,7 @@
     </div>
     <figure class="about-intro__media">
         <img src="{{ asset('images/about-team.jpg') }}" alt="Two young professionals reviewing information on a laptop" loading="lazy">
-        <figcaption><x-site-icon name="check" :size="20" /> Every guide links to its official source</figcaption>
+        <figcaption><x-site-icon name="check" :size="20" /> Always confirm important details on the official website</figcaption>
     </figure>
 </section>
 
@@ -31,64 +31,13 @@
     <article>
         <span class="job-card__icon"><x-site-icon name="award" /></span>
         <h2>Our Mission</h2>
-        <p>To give every job seeker, student and family in Pakistan clear, practical information about jobs, government schemes, careers and style, in simple language and with a link to the official source.</p>
+        <p>To explain everyday topics clearly and honestly, so that readers can take their next step with confidence.</p>
     </article>
     <article>
         <span class="job-card__icon"><x-site-icon name="globe" /></span>
         <h2>Our Vision</h2>
-        <p>A Pakistan where no one misses an opportunity because the information was hard to find, hard to understand or hidden behind an agent's fee.</p>
+        <p>A website where the answer comes first, limits are stated openly and mistakes are corrected.</p>
     </article>
-</section>
-
-<section aria-labelledby="how-we-work">
-    <div class="sh"><h2 id="how-we-work">How We Work</h2><a href="{{ url('editorial-policy') }}">Read our editorial policy →</a></div>
-    <div class="steps about-steps">
-        @foreach ([
-            ['Find the Announcement', 'We start from the official advertisement, portal or notification, not from social media posts.'],
-            ['Check the Details', 'We confirm dates, eligibility and links on the official source before we publish.'],
-            ['Explain It Simply', 'We write each guide in plain language, with the steps and documents you need.'],
-            ['Keep It Updated', 'We update guides when rules change and label older information as Outdated.'],
-        ] as [$title, $text])
-            <div class="step"><i>{{ $loop->iteration }}</i><h4>{{ $title }}</h4><p>{{ $text }}</p></div>
-        @endforeach
-    </div>
-</section>
-
-<section aria-labelledby="what-we-cover">
-    <div class="sh"><h2 id="what-we-cover">What We Cover</h2></div>
-    <div class="grid about-cover">
-        @foreach ($categories as $category)
-            <a class="cat" style="--c:{{ $category->color }}" href="{{ $category->url() }}">
-                <div class="ic"><x-site-icon :name="$category->icon" :size="26" /></div>
-                <h3>{{ $category->name }}</h3>
-                <p>{{ $category->description }}</p>
-            </a>
-        @endforeach
-        <a class="cat" href="{{ route('blog.index') }}">
-            <div class="ic"><x-site-icon name="users" :size="26" /></div>
-            <h3>Blogs</h3>
-            <p>CVs, interviews, entry tests and working abroad</p>
-        </a>
-    </div>
-</section>
-
-<section aria-labelledby="our-promise">
-    <div class="sh"><h2 id="our-promise">Our Promise to Readers</h2></div>
-    <div class="about-values">
-        @foreach ([
-            ['banknote', 'Always Free', 'Reading our guides is free, and we never charge a fee to apply for any job or scheme.'],
-            ['landmark', 'Official Sources', 'Every job and scheme guide links to the official website so you can confirm the details.'],
-            ['book', 'Simple Language', 'We explain eligibility, documents and steps clearly, without jargon.'],
-            ['shield', 'Your Privacy', 'We only keep the details you choose to share with us, and we never sell them.'],
-        ] as [$icon, $title, $text])
-            <div>
-                <span class="job-card__icon"><x-site-icon :name="$icon" /></span>
-                <h3>{{ $title }}</h3>
-                <p>{{ $text }}</p>
-            </div>
-        @endforeach
-    </div>
-    @include('partials.disclaimer')
 </section>
 
 <div class="jobs-cta about-cta">
