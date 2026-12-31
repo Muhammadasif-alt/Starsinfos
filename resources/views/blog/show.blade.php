@@ -19,7 +19,7 @@
     >
         <div class="meta">
             @include('partials.avatar', ['user' => $post->author])
-            <a href="{{ route('blog.author', $post->author) }}">{{ $post->author->name }}</a>
+            <a href="{{ route('blog.author', $post->author) }}">Ali Akbar</a>
             <span>· {{ $post->published_at->format('j M Y') }}</span>
             <span>· {{ $post->read_time }} min read</span>
         </div>
@@ -42,9 +42,9 @@
         <aside class="detail__side">
             <div class="fact-card author-card">
                 @include('partials.avatar', ['user' => $post->author])
-                <h2><a href="{{ route('blog.author', $post->author) }}">{{ $post->author->name }}</a></h2>
+                <h2><a href="{{ route('blog.author', $post->author) }}">Ali Akbar</a></h2>
                 <p>{{ $post->author->bio }}</p>
-                <a class="button button--ghost fact-card__cta" href="{{ route('blog.author', $post->author) }}">More from {{ $post->author->name }}</a>
+                <a class="button button--ghost fact-card__cta" href="{{ route('blog.author', $post->author) }}">More from Ali Akbar</a>
             </div>
 
             @if ($related->isNotEmpty())

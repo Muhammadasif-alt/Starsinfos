@@ -28,7 +28,7 @@
     >
         <div class="meta">
             <a class="tag" style="--c:{{ $post->category->color }}" href="{{ $post->category->url() }}">{{ $post->category->name }}</a>
-            <span>By {{ $post->author->name }}</span>
+            <span>By Ali Akbar</span>
             <span>· Published {{ $post->published_at->format('j M Y') }}</span>
             <span>· Updated {{ $post->updated_at->format('j M Y') }}</span>
             @if ($post->is_outdated)
@@ -56,8 +56,8 @@
         </article>
 
         <aside class="detail__side">
-            <div class="fact-card">
-                <h2>{{ $isJob ? 'Job Summary' : 'Scheme Summary' }}</h2>
+            @if ($isJob)<div class="fact-card">
+                <h2>Job Summary</h2>
                 <dl>
                     @if ($post->department)
                         <div><dt><x-site-icon name="landmark" :size="18" /> Organization</dt><dd>{{ $post->department }}</dd></div>
@@ -82,6 +82,7 @@
                 @endif
             </div>
 
+            @endif
             @if ($related->isNotEmpty())
                 <div class="side-list">
                     <h2>Related {{ $isJob ? 'Jobs' : 'Posts' }}</h2>

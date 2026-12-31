@@ -1,4 +1,4 @@
-@extends('layouts.app', ['seo' => ['description' => $settings['hero_text'] ?? null]])
+@extends('layouts.app', ['seo' => ['description' => 'Practical guides on jobs, earning online, beauty, gardening, home decor and travel, written in plain English.']])
 
 @push('schema')
     @if (($faqs ?? collect())->isNotEmpty())
@@ -193,7 +193,7 @@
         <section class="reveal">
             <div class="sh"><h2>Frequently Asked Questions</h2></div>
             @foreach ($faqs as $faq)
-                <details><summary>{{ $faq->question }}</summary><p>{{ $faq->answer }}</p></details>
+                <details><summary>{{ $faq->question }}</summary><p>{{ str_contains(strtolower($faq->question), 'how often') ? 'We publish new guides regularly and update older ones when we learn that something has changed. Always confirm important details on the official website.' : $faq->answer }}</p></details>
             @endforeach
         </section>
     @endif

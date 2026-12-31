@@ -1,5 +1,5 @@
 @extends('layouts.app', ['seo' => [
-    'title' => $category->parent ? $category->name : 'Latest Jobs in Pakistan',
+    'title' => $category->parent ? $category->name : 'Job Guides: Pay, Duties and How to Apply',
     'description' => $category->description,
     'canonical' => $category->url(),
 ]])
@@ -10,12 +10,12 @@
         image="home-hero.jpg"
         eyebrow="Career Opportunities"
         :title="$category->name"
-        lead="Find Your Next Job in Pakistan"
+        lead="Find Out What a Job Really Involves"
         :crumbs="$category->parent
             ? ['Home' => route('home'), $root->name => $root->url(), $category->name => null]
             : ['Home' => route('home'), $category->name => null]"
     >
-        <p>Explore the latest government jobs with last dates and official sources, and take the next step in your career.</p>
+        <p>Read about pay, duties, qualifications and visas, mainly for the UK and the USA, before you apply on the official website.</p>
         <a class="button" href="{{ route('blog.index') }}">Blogs →</a>
     </x-listing-hero>
 
