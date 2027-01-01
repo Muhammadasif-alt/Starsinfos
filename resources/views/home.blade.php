@@ -15,7 +15,7 @@
         ->filter(fn ($post) => $post && ($post->image_url ?? null))
         ->unique(fn ($post) => $postUrl($post))
         ->values();
-    $catOrder = ['home-decor' => 0, 'beauty-style' => 1, 'online-make-money' => 2, 'make-money' => 2, 'gardening' => 3, 'travel' => 4, 'jobs' => 5];
+    $catOrder = ['home-decor' => 0, 'beauty-style' => 1, 'online-make-money' => 2, 'online-make-money' => 2, 'gardening' => 3, 'travel' => 4, 'jobs' => 5];
     // LayoutComposer data is not available inside this view, so fall back to the
     // approved preview topics (real category URLs) when it is absent.
     $topics = collect($footerCategories ?? [])
@@ -51,7 +51,7 @@
             <span class="orbit__core">
                 <img src="{{ asset('images/hero-centre.jpg') }}" alt="" style="object-fit:cover;object-position:center">
             </span>
-            @php($heroImages = ['home-decor' => 'images/hero-home.jpg', 'beauty-style' => 'images/hero-beauty.jpg', 'online-make-money' => 'images/hero-money.jpg', 'make-money' => 'images/hero-money.jpg', 'travel' => 'images/hero-travel.jpg', 'gardening' => 'images/hero-centre.jpg', 'jobs' => 'images/hero-money.jpg'])
+            @php($heroImages = ['home-decor' => 'images/hero-home.jpg', 'beauty-style' => 'images/hero-beauty.jpg', 'online-make-money' => 'images/hero-money.jpg', 'online-make-money' => 'images/hero-money.jpg', 'travel' => 'images/hero-travel.jpg', 'gardening' => 'images/hero-centre.jpg', 'jobs' => 'images/hero-money.jpg'])
             @foreach ($topics->take(4) as $category)
                 <span class="orbit__bubble orbit__bubble--{{ $loop->iteration }}"><img src="{{ asset($heroImages[$category->slug] ?? 'images/hero-centre.jpg') }}" alt="" style="object-fit:cover;object-position:center"><em>{{ $category->name }}</em></span>
             @endforeach
@@ -77,7 +77,7 @@
             <div class="sh"><h2>Browse by Topic</h2><a href="{{ route('blog.index') }}">All blogs →</a></div>
             <div class="topic-grid">
                 @foreach ($topics as $category)
-                    @php($topicImages = ['home-decor' => 'images/hero-home.jpg', 'beauty-style' => 'images/hero-beauty.jpg', 'make-money' => 'images/hero-money.jpg', 'travel' => 'images/hero-travel.jpg', 'jobs' => 'images/hero-jobs.jpg'])
+                    @php($topicImages = ['home-decor' => 'images/hero-home.jpg', 'beauty-style' => 'images/hero-beauty.jpg', 'online-make-money' => 'images/hero-money.jpg', 'travel' => 'images/hero-travel.jpg', 'jobs' => 'images/hero-jobs.jpg'])
                     <a class="topic-tile" href="{{ $category->url }}">
                         <img src="{{ asset($topicImages[$category->slug] ?? 'images/hero-centre.jpg') }}" alt="{{ $category->name }}" loading="lazy">
                         <span>{{ $category->name }}</span>
