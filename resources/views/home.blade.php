@@ -77,11 +77,9 @@
             <div class="sh"><h2>Browse by Topic</h2><a href="{{ route('blog.index') }}">All blogs →</a></div>
             <div class="topic-grid">
                 @foreach ($topics as $category)
-                    @php($topicPost = $pool->first(fn ($post) => ($post->category?->root()?->slug ?? null) === $category->slug))
+                    @php($topicImages = ['home-decor' => 'images/hero-home.jpg', 'beauty-style' => 'images/hero-beauty.jpg', 'make-money' => 'images/hero-money.jpg', 'travel' => 'images/hero-travel.jpg', 'jobs' => 'images/hero-jobs.jpg'])
                     <a class="topic-tile" href="{{ $category->url }}">
-                        @if ($topicPost)
-                            <img src="{{ $topicPost->image_url }}" alt="" loading="lazy">
-                        @endif
+                        <img src="{{ asset($topicImages[$category->slug] ?? 'images/hero-centre.jpg') }}" alt="{{ $category->name }}" loading="lazy">
                         <span>{{ $category->name }}</span>
                     </a>
                 @endforeach
